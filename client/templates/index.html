@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Libros{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+      <h1>Libros</h1>
+      <p class="text-muted">Lista de libros disponibles en la biblioteca.</p>
+    </div>
+    <a class="btn btn-success" href="{{ url_for('nuevo_libro') }}">Agregar libro</a>
+  </div>
+
+  {% if libros %}
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Género</th>
+            <th>Disponible</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for libro in libros %}
+            <tr>
+              <td>{{ libro.id }}</td>
+              <td>{{ libro.titulo }}</td>
+              <td>{{ libro.autor }}</td>
+              <td>{{ libro.genero or 'N/A' }}</td>
+              <td>{{ 'Sí' if libro.disponible else 'No' }}</td>
+              <td>
+                <a class="btn btn-primary btn-sm" href="{{ url_for('detalle_libro', libro_id=libro.id) }}">Ver</a>
+                <a class="btn btn-secondary btn-sm" href="{{ url_for('editar_libro', libro_id=libro.id) }}">Editar</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p>No hay libros registrados.</p>
+  {% endif %}
+{% endblock %}

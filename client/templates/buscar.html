@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Buscar libros{% endblock %}
+
+{% block content %}
+  <h1>Buscar libros</h1>
+  <form class="row g-3 mb-4" method="get">
+    <div class="col-md-6">
+      <label class="form-label">Buscar</label>
+      <input type="text" name="q" class="form-control" placeholder="Título o autor" value="{{ query }}">
+    </div>
+    <div class="col-md-4">
+      <label class="form-label">Tipo de búsqueda</label>
+      <select name="tipo" class="form-select">
+        <option value="titulo" {% if tipo == 'titulo' %}selected{% endif %}>Título</option>
+        <option value="autor" {% if tipo == 'autor' %}selected{% endif %}>Autor</option>
+      </select>
+    </div>
+    <div class="col-md-2 d-flex align-items-end">
+      <button class="btn btn-primary w-100" type="submit">Buscar</button>
+    </div>
+  </form>
+
+  {% if query and libros %}
+    <h2>Resultados para "{{ query }}"</h2>
+    <div class="table-responsive">
+      <table class="table table-striped align-middle">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Disponible</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for libro in libros %}
+            <tr>
+              <td>{{ libro.id }}</td>
+              <td>{{ libro.titulo }}</td>
+              <td>{{ libro.autor }}</td>
+              <td>{{ 'Sí' if libro.disponible else 'No' }}</td>
+              <td>
+                <a class="btn btn-primary btn-sm" href="{{ url_for('detalle_libro', libro_id=libro.id) }}">Ver</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% elif query %}
+    <p>No se encontraron libros para la búsqueda indicada.</p>
+  {% endif %}
+{% endblock %}

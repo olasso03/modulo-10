@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ libro.titulo }}{% endblock %}
+
+{% block content %}
+  <div class="mb-4">
+    <h1>{{ libro.titulo }}</h1>
+    <p class="text-muted">Autor: {{ libro.autor }}</p>
+    <p>{{ libro.descripcion or 'Sin descripción disponible.' }}</p>
+  </div>
+
+  <dl class="row">
+    <dt class="col-sm-3">ISBN</dt>
+    <dd class="col-sm-9">{{ libro.isbn or 'N/A' }}</dd>
+
+    <dt class="col-sm-3">Género</dt>
+    <dd class="col-sm-9">{{ libro.genero or 'N/A' }}</dd>
+
+    <dt class="col-sm-3">Publicado</dt>
+    <dd class="col-sm-9">{{ libro.fecha_publicacion or 'N/A' }}</dd>
+
+    <dt class="col-sm-3">Disponible</dt>
+    <dd class="col-sm-9">{{ 'Sí' if libro.disponible else 'No' }}</dd>
+  </dl>
+
+  <div class="d-flex gap-2">
+    <a class="btn btn-secondary" href="{{ url_for('editar_libro', libro_id=libro.id) }}">Editar</a>
+    <form action="{{ url_for('eliminar_libro', libro_id=libro.id) }}" method="post" onsubmit="return confirm('¿Deseas eliminar este libro?');">
+      <button type="submit" class="btn btn-danger">Eliminar</button>
+    </form>
+    <a class="btn btn-outline-primary" href="{{ url_for('index') }}">Volver</a>
+  </div>
+{% endblock %}
